@@ -3,11 +3,9 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
-import { ChevronRight, Search, X, Loader2 } from 'lucide-react'
+import { Search, X, Loader2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
-const MENU_BG = 'bg-[#CC0000]'
-const ACTIVE_TEXT = '!text-[#CC0000]'
 const LIGHT_BG = 'bg-[#FFFFFF]'
 const LIGHT_TEXT = 'text-[#540B26]'
 
@@ -19,6 +17,13 @@ interface SearchItem {
   slug: string
   image: string | null
   url: string
+}
+
+interface MenuRecipeItem {
+  id: string
+  title: string
+  slug: string
+  main_image: string | null
 }
 
 function GridDotsIcon({ isOpen, dark }: { isOpen: boolean; dark: boolean }) {
@@ -48,6 +53,8 @@ export function Navbar() {
   const [showDropdown, setShowDropdown] = useState(false)
   const [searchResults, setSearchResults] = useState<SearchItem[]>([])
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
+  const [menuRecipes, setMenuRecipes] = useState<MenuRecipeItem[]>([])
+  const [loadingMenuRecipes, setLoadingMenuRecipes] = useState(false)
 
   const desktopSearchRef = useRef<HTMLDivElement>(null)
   const mobileInputRef = useRef<HTMLInputElement>(null)
@@ -100,6 +107,42 @@ export function Navbar() {
       document.body.style.overflow = ''
     }
   }, [menuOpen, isMobileSearchOpen])
+
+  // Tutup menu overlay dengan tombol Escape
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  // Fetch daftar resep dari Supabase saat overlay menu dibuka
+  useEffect(() => {
+    if (!menuOpen || menuRecipes.length > 0) return
+    let active = true
+    setLoadingMenuRecipes(true)
+
+    const supabase = createClient()
+    supabase
+      .from('recipes')
+      .select('id, title, slug, main_image')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false })
+      .limit(15)
+      .then(({ data, error }) => {
+        if (!active) return
+        if (!error && data) {
+          setMenuRecipes(data as MenuRecipeItem[])
+        }
+        setLoadingMenuRecipes(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [menuOpen, menuRecipes.length])
 
   // Focus mobile input saat pop-up search mobile dibuka
   useEffect(() => {
@@ -207,27 +250,29 @@ export function Navbar() {
 
   if (pathname?.startsWith('/admin')) return null
 
-  const circleBtn = isTop
-    ? 'bg-black/10 hover:bg-black/20'
-    : 'bg-[#540B26]/10 hover:bg-[#540B26]/20'
+  const isLightHeader = !isTop || menuOpen
+
+  const circleBtn = isLightHeader
+    ? 'bg-[#540B26]/10 hover:bg-[#540B26]/20'
+    : 'bg-black/10 hover:bg-black/20'
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'
-          } ${isTop ? 'bg-[#CC0000] text-white' : `${LIGHT_BG} ${LIGHT_TEXT} shadow-md`}`}
+        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ease-in-out ${isVisible || menuOpen ? 'translate-y-0' : '-translate-y-full'
+          } ${isLightHeader ? `${LIGHT_BG} ${LIGHT_TEXT} ${menuOpen ? '' : 'shadow-md'}` : 'bg-[#CC0000] text-white'}`}
       >
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 h-[72px] sm:h-[88px] grid grid-cols-[auto_1fr_auto] items-center gap-4">
           {/* Kiri: tombol grid + logo */}
           <div className="flex items-center gap-3 sm:gap-5">
             <button
               type="button"
-              className={`w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all active:scale-90 focus:outline-none ${circleBtn}`}
+              className={`w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all active:scale-90 focus:outline-none cursor-pointer ${circleBtn}`}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={menuOpen}
             >
-              <GridDotsIcon isOpen={menuOpen} dark={!isTop} />
+              <GridDotsIcon isOpen={menuOpen} dark={isLightHeader} />
             </button>
 
             <Link
@@ -238,7 +283,7 @@ export function Navbar() {
               <img
                 src="/logo.webp"
                 alt="AWANG"
-                className={`h-9 sm:h-12 w-auto object-contain transition-all duration-300 ${isTop ? 'brightness-0 invert' : ''
+                className={`h-9 sm:h-12 w-auto object-contain transition-all duration-300 ${!isLightHeader ? 'brightness-0 invert' : ''
                   }`}
               />
             </Link>
@@ -246,7 +291,7 @@ export function Navbar() {
 
           {/* Tengah: navigasi */}
           <nav
-            className="hidden lg:flex items-center justify-center space-x-8 xl:space-x-10"
+            className={`${menuOpen ? 'hidden' : 'hidden lg:flex'} items-center justify-center space-x-8 xl:space-x-10`}
             aria-label="Main navigation"
           >
             {nav.map(([name, url]) => {
@@ -260,7 +305,7 @@ export function Navbar() {
                   {name}
                   {isActive && (
                     <span
-                      className={`absolute left-1/2 -bottom-1 -translate-x-1/2 w-1 h-1 rounded-full ${isTop ? 'bg-white' : 'bg-[#540B26]'
+                      className={`absolute left-1/2 -bottom-1 -translate-x-1/2 w-1 h-1 rounded-full ${!isLightHeader ? 'bg-white' : 'bg-[#540B26]'
                         }`}
                     />
                   )}
@@ -275,7 +320,7 @@ export function Navbar() {
             <div ref={desktopSearchRef} className="hidden lg:block relative">
               <form
                 onSubmit={handleSearchSubmit}
-                className={`flex items-center w-[270px] xl:w-[320px] h-12 pl-5 pr-4 rounded-full transition-colors ${isTop
+                className={`flex items-center w-[270px] xl:w-[320px] h-12 pl-5 pr-4 rounded-full transition-colors ${!isLightHeader
                   ? 'bg-black/15 focus-within:bg-black/25 text-white'
                   : 'bg-[#540B26]/10 focus-within:bg-[#540B26]/15 text-[#540B26]'
                   }`}
@@ -291,7 +336,7 @@ export function Navbar() {
                   }}
                   placeholder="Search..."
                   aria-label="Cari produk atau resep"
-                  className={`flex-1 min-w-0 bg-transparent text-sm font-bold outline-none ${isTop
+                  className={`flex-1 min-w-0 bg-transparent text-sm font-bold outline-none ${!isLightHeader
                     ? 'text-white placeholder:text-white/70'
                     : 'text-[#540B26] placeholder:text-[#540B26]/60'
                     }`}
@@ -461,87 +506,93 @@ export function Navbar() {
         </div>
       )}
 
-      {/* Menu slide-in dari kiri (dibuka lewat tombol grid) */}
+      {/* Full-screen Recipes Overlay ala Heinz (dibuka lewat tombol grid 9-titik) */}
       <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 ${menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-          }`}
+        className={`fixed inset-0 z-50 bg-white overflow-y-auto transition-all duration-300 ${
+          menuOpen
+            ? 'opacity-100 pointer-events-auto translate-y-0'
+            : 'opacity-0 pointer-events-none -translate-y-2'
+        }`}
+        aria-hidden={!menuOpen}
       >
-        <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-          onClick={() => setMenuOpen(false)}
-        />
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 pt-[96px] sm:pt-[120px] pb-16">
+          {/* Navigasi cepat khusus mobile/tablet */}
+          <nav
+            className="flex lg:hidden flex-wrap items-center gap-2 pb-6 mb-6 border-b border-stone-200"
+            aria-label="Mobile navigation"
+          >
+            {nav.map(([name, url]) => {
+              const isActive = isActivePath(url)
+              return (
+                <Link
+                  key={name}
+                  href={url}
+                  onClick={() => setMenuOpen(false)}
+                  className={`px-4 py-2 rounded-full text-xs font-extrabold transition-colors ${
+                    isActive
+                      ? 'bg-[#CC0000] text-white'
+                      : 'bg-[#FAF6ED] text-[#540B26] hover:bg-[#540B26]/10'
+                  }`}
+                >
+                  {name}
+                </Link>
+              )
+            })}
+          </nav>
 
-        <nav
-          className={`fixed top-0 left-0 bottom-0 w-4/5 max-w-xs ${MENU_BG} text-white p-6 flex flex-col justify-between transform transition-transform duration-300 ease-in-out shadow-2xl ${menuOpen ? 'translate-x-0' : '-translate-x-full'
-            }`}
-          aria-label="Mobile navigation"
-        >
-          <div>
-            <div className="flex items-center justify-between pb-5 border-b border-white/20">
-              <span className="font-black text-xl tracking-wider uppercase">MENU</span>
-              <button
-                type="button"
-                className="p-2 text-white/80 hover:text-white rounded-full transition-colors"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Tutup menu"
-              >
-                <X size={24} strokeWidth={2.5} />
-              </button>
-            </div>
-
-            {/* Quick search shortcut di dalam menu */}
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false)
-                setIsMobileSearchOpen(true)
-              }}
-              className="mt-6 w-full flex items-center justify-between h-12 px-5 rounded-full bg-black/15 text-white/80 hover:text-white hover:bg-black/25 transition-all text-sm font-bold"
+          {/* Header Bar: Judul + Link See All Recipes */}
+          <div className="flex items-baseline justify-between gap-4 mb-8 sm:mb-10">
+            <h2 className="text-xl sm:text-2xl font-black text-[#540B26] tracking-tight">
+              More Awang Brand Recipes
+            </h2>
+            <Link
+              href="/recipes"
+              onClick={() => setMenuOpen(false)}
+              className="text-sm sm:text-base font-extrabold text-[#CC0000] underline underline-offset-4 hover:opacity-75 transition-opacity shrink-0"
             >
-              <span className="flex items-center gap-2">
-                <Search size={18} />
-                Search...
-              </span>
-              <ChevronRight size={16} />
-            </button>
-
-            <ul className="mt-5 space-y-2">
-              {nav.map(([name, url]) => {
-                const isActive = isActivePath(url)
-                return (
-                  <li key={name}>
-                    <Link
-                      href={url}
-                      className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all ${isActive
-                        ? `bg-white ${ACTIVE_TEXT} font-black shadow-md`
-                        : 'hover:bg-white/10 text-white/90 font-bold'
-                        }`}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <span
-                        className={`text-base tracking-wide ${isActive ? ACTIVE_TEXT : 'text-white'}`}
-                      >
-                        {name}
-                      </span>
-                      <ChevronRight
-                        size={18}
-                        strokeWidth={isActive ? 3.5 : 2.5}
-                        className={isActive ? ACTIVE_TEXT : 'text-white/50'}
-                      />
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+              See Our Recipes
+            </Link>
           </div>
 
-          <div className="pt-6 border-t border-white/20">
-            <div className="text-center text-xs text-white/80 space-y-0.5 font-medium">
-              <p className="font-bold text-white">AWANG Brand Malaysia</p>
-              <p>support@awangbrand.com</p>
+          {/* Grid Resep Bulat ala Heinz */}
+          {loadingMenuRecipes ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-8">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <div key={i} className="flex flex-col items-center">
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-stone-100 animate-pulse" />
+                  <div className="mt-3 h-3.5 w-20 rounded bg-stone-100 animate-pulse" />
+                </div>
+              ))}
             </div>
-          </div>
-        </nav>
+          ) : menuRecipes.length === 0 ? (
+            <div className="py-12 text-center text-stone-500 text-sm font-medium">
+              Belum ada resep yang dipublikasikan.
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-8">
+              {menuRecipes.map((recipe) => (
+                <Link
+                  key={recipe.id}
+                  href={`/recipes/${recipe.slug}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="group flex flex-col items-center text-center"
+                >
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-[#FAF6ED] shadow-xs ring-2 ring-transparent group-hover:ring-[#CC0000] group-hover:scale-105 transition-all duration-300">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={recipe.main_image || '/placeholder-recipe.jpg'}
+                      alt={recipe.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="mt-3 text-xs sm:text-sm font-bold text-[#540B26] group-hover:text-[#CC0000] transition-colors line-clamp-2 leading-snug">
+                    {recipe.title}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </>
   )

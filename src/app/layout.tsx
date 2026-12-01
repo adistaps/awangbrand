@@ -4,6 +4,7 @@ import { DM_Sans } from 'next/font/google'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { LoadingScreen } from '@/components/LoadingScreen'
+import { CookieConsent } from '@/components/CookieConsent'
 import './globals.css'
 
 const dmSans = DM_Sans({
@@ -98,6 +99,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <CookieConsent />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

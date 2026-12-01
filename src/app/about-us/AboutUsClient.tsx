@@ -52,6 +52,25 @@ function Counter({ target, suffix = "", duration = 2 }: { target: number; suffix
 }
 
 export function AboutUsClient() {
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.hash !== '#our-story') return
+
+    const scrollToStory = () => {
+      const el = document.getElementById('our-story')
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+
+    // Scroll setelah layout & komponen di atasnya (WorldMap, dll.) selesai ter-render
+    const t1 = setTimeout(scrollToStory, 150)
+    const t2 = setTimeout(scrollToStory, 500)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+    }
+  }, [])
+
   return (
     <div className="w-full bg-[#FDFBF7] font-sans">
 
@@ -196,7 +215,9 @@ export function AboutUsClient() {
       {/* ==========================================
           BAGIAN 5: TIMELINE SECTION (21st.dev Component)
       ========================================== */}
-      <TimelineBlock01 />
+      <div id="our-story" className="scroll-mt-20">
+        <TimelineBlock01 />
+      </div>
 
       {/* ==========================================
           BAGIAN 6: LATEST RECIPES (max 6, dari Supabase)
