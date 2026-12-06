@@ -73,6 +73,9 @@ export function Footer() {
                 <li>
                   <Link href="/recipes" className={linkClass}>All Recipes</Link>
                 </li>
+                <li>
+                  <Link href="/kitchen-partners" className={linkClass}>Kitchen Partners</Link>
+                </li>
               </ul>
             </div>
 

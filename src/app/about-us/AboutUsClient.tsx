@@ -79,13 +79,12 @@ export function AboutUsClient() {
           Gaya Heinz: pola brand di kiri & kanan, teks di tengah.
           Tengah gambar /bgabout.webp sudah kosong, jadi tanpa mask.
       ========================================== */}
-      <section className="relative w-full min-h-[720px] sm:min-h-[820px] lg:min-h-[900px] bg-[#DA0208] text-white pt-28 sm:pt-36 pb-20 px-6 sm:px-12 flex items-center justify-center overflow-hidden">
+      <section className="relative w-full min-h-[600px] sm:min-h-[700px] lg:h-[min(calc(100vw*941/1672),941px)] bg-[#CC0000] text-white pt-24 sm:pt-28 pb-16 px-6 sm:px-12 flex items-center justify-center overflow-hidden">
 
-        {/* Layer pola: bgabout.webp dipakai apa adanya. Bagian tengah gambar sudah kosong,
-            jadi tidak perlu mask/gradasi dan tidak ada garis potong di tengah. */}
+        {/* Layer pola: bgabout.webp tanpa gradasi, langsung menyatu penuh */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none
+          className="absolute inset-0 bg-contain bg-center bg-no-repeat pointer-events-none
             lg:opacity-100 max-lg:opacity-[0.55]"
           style={{ backgroundImage: "url('/bgabout.webp')" }}
         />

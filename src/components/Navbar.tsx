@@ -63,6 +63,7 @@ export function Navbar() {
     ['Who We Are', '/about-us'],
     ['Products', '/products'],
     ['Recipes', '/recipes'],
+    ['Kitchen Partners', '/kitchen-partners'],
     ['Contact Us', '/contact'],
   ]
 
