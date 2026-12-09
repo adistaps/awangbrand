@@ -111,7 +111,7 @@ export function MarqueeSection() {
             className="relative w-full h-full"
           >
             <Image
-              src="/logo.webp"
+              src="/brand/logo.webp"
               alt="Brand Logo"
               fill
               className="object-contain"

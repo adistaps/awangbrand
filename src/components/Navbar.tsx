@@ -60,11 +60,11 @@ export function Navbar() {
   const mobileInputRef = useRef<HTMLInputElement>(null)
 
   const nav = [
-    ['Who We Are', '/about-us'],
     ['Products', '/products'],
+    ['Who We Are', '/about-us'],
+    ['Grown Not Made', '/grown-not-made'],
     ['Recipes', '/recipes'],
     ['Kitchen Partners', '/kitchen-partners'],
-    ['Contact Us', '/contact'],
   ]
 
   const isActivePath = (url: string) =>
@@ -282,7 +282,7 @@ export function Navbar() {
               onClick={() => setMenuOpen(false)}
             >
               <img
-                src="/logo.webp"
+                src="/brand/logo.webp"
                 alt="AWANG"
                 className={`h-9 sm:h-12 w-auto object-contain transition-all duration-300 ${!isLightHeader ? 'brightness-0 invert' : ''
                   }`}
@@ -292,7 +292,7 @@ export function Navbar() {
 
           {/* Tengah: navigasi */}
           <nav
-            className={`${menuOpen ? 'hidden' : 'hidden lg:flex'} items-center justify-center space-x-8 xl:space-x-10`}
+            className={`${menuOpen ? 'hidden' : 'hidden lg:flex'} items-center justify-center space-x-6 xl:space-x-7`}
             aria-label="Main navigation"
           >
             {nav.map(([name, url]) => {
@@ -301,7 +301,7 @@ export function Navbar() {
                 <Link
                   key={name}
                   href={url}
-                  className="relative py-2 text-sm xl:text-base font-extrabold tracking-wide transition-opacity duration-200 hover:opacity-70 whitespace-nowrap"
+                  className="relative py-2 text-[13px] xl:text-sm font-bold tracking-wide transition-opacity duration-200 hover:opacity-70 whitespace-nowrap"
                 >
                   {name}
                   {isActive && (

@@ -69,9 +69,9 @@ export const metadata: Metadata = {
     images: ['/og-image.webp'],
   },
   icons: {
-    icon: '/icon.webp',
-    apple: '/icon.webp',
-    shortcut: '/icon.webp',
+    icon: '/brand/icon.webp',
+    apple: '/brand/icon.webp',
+    shortcut: '/brand/icon.webp',
   },
   alternates: {
     canonical: 'https://awangbrand.com',

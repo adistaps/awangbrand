@@ -26,6 +26,7 @@ interface ProductFormValues {
   shopee_url: string
   tokopedia_url: string
   lazada_url: string
+  take_app_url: string
   is_featured: boolean
   is_carousel: boolean
   status: 'draft' | 'published'
@@ -64,6 +65,7 @@ export function ProductForm({
       shopee_url: '',
       tokopedia_url: '',
       lazada_url: '',
+      take_app_url: '',
       is_featured: false,
       is_carousel: false,
       status: 'published',
@@ -171,6 +173,7 @@ export function ProductForm({
       shopee_url: values.shopee_url || null,
       tokopedia_url: values.tokopedia_url || null,
       lazada_url: values.lazada_url || null,
+      take_app_url: values.take_app_url || null,
       is_featured: values.is_featured,
       is_carousel: values.is_carousel,
       status: values.status,
@@ -482,8 +485,8 @@ export function ProductForm({
 
       {/* FIELD INPUT E-COMMERCE / MARKETPLACE */}
       <div className="bg-gray-50/70 p-4 sm:p-5 rounded-2xl border border-gray-100 space-y-3">
-        <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider">Link E-Commerce (Shopee, Tokopedia, Lazada)</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider">Link E-Commerce (Shopee, Tokopedia, Lazada, Take.app)</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label className="text-[11px] font-semibold text-gray-500 mb-1 block">Link Shopee</label>
             <input
@@ -512,6 +515,16 @@ export function ProductForm({
               value={values.lazada_url}
               onChange={(e) => setValues((v) => ({ ...v, lazada_url: e.target.value }))}
               className="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs bg-white focus:outline-none focus:border-[#0F146D]"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-semibold text-gray-500 mb-1 block">Link Take.app</label>
+            <input
+              type="url"
+              placeholder="https://take.app/awangbrand/..."
+              value={values.take_app_url || ''}
+              onChange={(e) => setValues((v) => ({ ...v, take_app_url: e.target.value }))}
+              className="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs bg-white focus:outline-none focus:border-[#CC0000]"
             />
           </div>
         </div>

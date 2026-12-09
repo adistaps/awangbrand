@@ -241,8 +241,8 @@ export function ProductReviewsSection({ productName, reviews }: ProductReviewsSe
           <div className="py-16 text-center bg-stone-50/50 rounded-2xl mt-4">
             <p className="text-stone-500 text-sm font-medium">
               {reviews.length === 0
-                ? 'Belum ada ulasan untuk produk ini. Ulasan dapat ditambahkan melalui menu Admin.'
-                : 'Tidak ada ulasan yang sesuai dengan filter ini.'}
+                ? 'No reviews for this product yet.'
+                : 'No reviews match this filter.'}
             </p>
             {filterRating !== 'all' && (
               <button

@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
           {/* Logo / Brand Mark */}
           <div className="mb-8 sm:mb-10">
             <div className="mb-6">
-              <img src="/logo.webp" alt="AWANG Brand" className="h-10 w-auto object-contain" />
+              <img src="/brand/logo.webp" alt="AWANG Brand" className="h-10 w-auto object-contain" />
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 leading-tight">
               Selamat Datang<br />
@@ -127,7 +127,7 @@ export default function AdminLoginPage() {
       <div className="hidden lg:block lg:w-1/2 p-3 sm:p-4">
         <div className="relative w-full h-full overflow-hidden rounded-2xl">
           <img
-            src="/people2.webp"
+            src="/brand/people2.webp"
             alt="AWANG Brand Login Visual"
             className="w-full h-full object-cover absolute inset-0"
           />

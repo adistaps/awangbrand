@@ -48,6 +48,10 @@ export interface Product {
   featured_sort?: number
   is_carousel?: boolean
   status: 'draft' | 'published'
+  shopee_url?: string | null
+  tokopedia_url?: string | null
+  lazada_url?: string | null
+  take_app_url?: string | null
   recipe_links?: RecipeVideoLink[] | null
   sort_order?: number
   created_at: string

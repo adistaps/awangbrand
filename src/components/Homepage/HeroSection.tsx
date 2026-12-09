@@ -19,9 +19,9 @@ type Slide =
 
 const SLIDES: Slide[] = [
   { type: 'brand', duration: 4500 },
-  { type: 'photo', src: '/hero1.webp', duration: 3500 },
-  { type: 'photo', src: '/hero2.webp', duration: 3500 },
-  { type: 'photo', src: '/hero3.webp', duration: 3500 },
+  { type: 'photo', src: '/home/hero1.webp', duration: 3500 },
+  { type: 'photo', src: '/home/hero2.webp', duration: 3500 },
+  { type: 'photo', src: '/home/hero3.webp', duration: 3500 },
 ]
 
 // Teks slide brand
@@ -57,7 +57,7 @@ function BrandSlide() {
           transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
           <img
-            src="/logo.webp"
+            src="/brand/logo.webp"
             alt="AWANG Brand"
             className="w-auto max-w-[90vw] h-[26vh] sm:h-[36vh] lg:h-[42vh] object-contain brightness-0 invert select-none"
             draggable={false}

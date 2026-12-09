@@ -13,8 +13,8 @@ export function AllInSection() {
           </h2>
         </div>
 
-        {/* Single Card (Centered) */}
-        <div className="max-w-xl mx-auto">
+        {/* Single Card (Widened to fill section nicely) */}
+        <div className="max-w-5xl mx-auto">
 
           {/* ========================================
               CARD: Menuju ke Who We Are -> Our Story
@@ -22,18 +22,18 @@ export function AllInSection() {
           ======================================== */}
           <Link
             href="/about-us#our-story"
-            className="group relative aspect-square w-full rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#FDF0DD] shadow-lg hover:shadow-2xl transition-all duration-300 block"
+            className="group relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] w-full rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#FDF0DD] shadow-lg hover:shadow-2xl transition-all duration-300 block"
           >
             {/* Background pattern doodle brand AWANG (cream dengan opacity rendah) */}
             <div
               className="absolute inset-0 bg-cover bg-center pointer-events-none opacity-[0.18] mix-blend-multiply"
-              style={{ backgroundImage: "url('/bgabout.webp')" }}
+              style={{ backgroundImage: "url('/about/bgabout.webp')" }}
               aria-hidden="true"
             />
 
             {/* people.webp — di-anchor ke dasar kartu agar tidak terlihat terbang */}
             <Image
-              src="/people2.webp"
+              src="/brand/people2.webp"
               alt="AWANG Brand — Cerita & Warisan Kami"
               fill
               sizes="(max-width: 768px) 100vw, 576px"

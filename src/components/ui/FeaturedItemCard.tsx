@@ -167,7 +167,7 @@ export function FeaturedItemCard({ item, index = 0, themeKey }: FeaturedItemCard
             aria-hidden="true"
             className="absolute inset-0 bg-cover bg-center pointer-events-none opacity-[0.08] mix-blend-overlay"
             style={{
-              backgroundImage: "url('/bgabout.webp')",
+              backgroundImage: "url('/about/bgabout.webp')",
               filter: 'brightness(0) invert(1)',
             }}
           />

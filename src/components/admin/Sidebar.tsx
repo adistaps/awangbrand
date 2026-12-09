@@ -69,7 +69,7 @@ export function Sidebar({
       {/* Header / Logo */}
       <div className="relative z-10 p-4 border-b border-white/15 flex items-center shrink-0">
         <Image
-          src="/logo.webp"
+          src="/brand/logo.webp"
           alt="AWANG Logo"
           width={120}
           height={34}

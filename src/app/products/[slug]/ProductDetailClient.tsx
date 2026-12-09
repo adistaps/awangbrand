@@ -55,6 +55,7 @@ interface ProductDetailClientProps {
     shopee_url?: string | null
     tokopedia_url?: string | null
     lazada_url?: string | null
+    take_app_url?: string | null
     category?: { name: string } | null
     nutritional_facts?: Record<string, unknown> | null
     recipe_links?: RecipeVideoLink[] | null
@@ -286,14 +287,14 @@ export function ProductDetailClient({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1a0f08] hover:bg-[#CC0000] text-white font-bold text-sm uppercase tracking-widest px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                Beli Sekarang
+                Buy Now
               </button>
 
               {/* Recipe Video Buttons / Links */}
               {product.recipe_links && product.recipe_links.length > 0 && (
                 <div className="pt-1 space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#7a6555] flex items-center gap-1.5">
-                    <span>🎬</span> Inspirasi Masak / Resep Video:
+                    <span>🎬</span> Cooking Inspiration / Video Recipes:
                   </p>
                   <div className="flex flex-col gap-2">
                     {product.recipe_links.map((link, idx) => {
@@ -332,13 +333,13 @@ export function ProductDetailClient({
                             <div className="min-w-0 text-left">
                               <span className="block text-[10px] font-bold uppercase tracking-wider text-[#998373] group-hover:text-[#CC0000] transition-colors">
                                 {isTiktok
-                                  ? 'Lihat Resep di TikTok'
+                                  ? 'Watch Recipe on TikTok'
                                   : isInstagram
-                                  ? 'Lihat Resep di Instagram'
-                                  : 'Lihat Video Resep'}
+                                  ? 'Watch Recipe on Instagram'
+                                  : 'Watch Recipe Video'}
                               </span>
                               <span className="block text-xs sm:text-[13px] font-bold text-[#1a0f08] truncate">
-                                {link.title || 'Tonton Tutorial Masak Produk Ini'}
+                                {link.title || 'Watch Cooking Tutorial for This Product'}
                               </span>
                             </div>
                           </div>
@@ -355,8 +356,8 @@ export function ProductDetailClient({
               )}
             </div>
 
-            {/* Divider */}
-            <div className="border-t border-[#e0d8cc] pt-4">
+            {/* Product Information */}
+            <div className="pt-4">
               <p className="text-[13px] font-bold text-[#2b1a10] uppercase tracking-widest mb-3">
                 Product Information
               </p>
@@ -414,7 +415,7 @@ export function ProductDetailClient({
         <section className="bg-white py-12 px-4 sm:px-6">
           <div className="max-w-7xl mx-auto">
             <p className="text-center text-xs font-bold text-[#7a6555] uppercase tracking-widest mb-8">
-              Tersedia di
+              Available at
             </p>
             <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
               {brands.map((brand) => (
@@ -600,16 +601,16 @@ export function ProductDetailClient({
                 <ShoppingBag className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-black text-[#111111] uppercase tracking-tight">
-                Pilih Toko Online
+                Choose Official Store
               </h3>
               <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
-                Beli produk ini di toko resmi kesayangan Anda
+                Shop this product from our official online stores
               </p>
             </div>
 
             <div className="space-y-3.5">
               {/* Shopee */}
-              {product.shopee_url ? (
+              {product.shopee_url && (
                 <a
                   href={product.shopee_url}
                   target="_blank"
@@ -622,31 +623,15 @@ export function ProductDetailClient({
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-gray-900 group-hover:text-[#EE4D2D] transition-colors">Shopee Official Store</h4>
-                      <p className="text-[11px] text-gray-500">Gratis Ongkir & Voucher Diskon</p>
+                      <p className="text-[11px] text-gray-500">Free Shipping &amp; Exclusive Vouchers</p>
                     </div>
                   </div>
                   <ChevronRight className="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform" />
                 </a>
-              ) : (
-                <div
-                  className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50/70 opacity-60 cursor-not-allowed select-none"
-                  title="Belum tersedia untuk produk ini"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center p-2 shadow-sm shrink-0 grayscale">
-                      <Image src="/icon/shopee.svg" alt="Shopee" width={28} height={28} className="object-contain w-full h-full" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-gray-400">Shopee Official Store</h4>
-                      <p className="text-[11px] text-gray-400 italic">Belum tersedia</p>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-semibold text-gray-400 bg-gray-200/60 px-2 py-0.5 rounded-md">Off</span>
-                </div>
               )}
 
               {/* Tokopedia */}
-              {product.tokopedia_url ? (
+              {product.tokopedia_url && (
                 <a
                   href={product.tokopedia_url}
                   target="_blank"
@@ -659,31 +644,15 @@ export function ProductDetailClient({
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-gray-900 group-hover:text-[#03AC0E] transition-colors">Tokopedia Official Store</h4>
-                      <p className="text-[11px] text-gray-500">Pengiriman Cepat & Cashback</p>
+                      <p className="text-[11px] text-gray-500">Fast Delivery &amp; Cashback</p>
                     </div>
                   </div>
                   <ChevronRight className="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform" />
                 </a>
-              ) : (
-                <div
-                  className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50/70 opacity-60 cursor-not-allowed select-none"
-                  title="Belum tersedia untuk produk ini"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center p-2 shadow-sm shrink-0 grayscale">
-                      <Image src="/icon/tokopedia.svg" alt="Tokopedia" width={28} height={28} className="object-contain w-full h-full" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-gray-400">Tokopedia Official Store</h4>
-                      <p className="text-[11px] text-gray-400 italic">Belum tersedia</p>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-semibold text-gray-400 bg-gray-200/60 px-2 py-0.5 rounded-md">Off</span>
-                </div>
               )}
 
               {/* Lazada */}
-              {product.lazada_url ? (
+              {product.lazada_url && (
                 <a
                   href={product.lazada_url}
                   target="_blank"
@@ -696,26 +665,38 @@ export function ProductDetailClient({
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-gray-900 group-hover:text-[#0F146D] transition-colors">Lazada Flagship Store</h4>
-                      <p className="text-[11px] text-gray-500">Jaminan 100% Produk Original</p>
+                      <p className="text-[11px] text-gray-500">100% Authentic Product Guarantee</p>
                     </div>
                   </div>
                   <ChevronRight className="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform" />
                 </a>
-              ) : (
-                <div
-                  className="flex items-center justify-between p-4 rounded-2xl border border-gray-200 bg-gray-50/70 opacity-60 cursor-not-allowed select-none"
-                  title="Belum tersedia untuk produk ini"
+              )}
+
+              {/* Take.app */}
+              {product.take_app_url && (
+                <a
+                  href={product.take_app_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 rounded-2xl border border-red-100 bg-red-50/50 hover:bg-red-50 transition-all duration-200 group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center p-2 shadow-sm shrink-0 grayscale">
-                      <Image src="/icon/lazada.svg" alt="Lazada" width={28} height={28} className="object-contain w-full h-full" />
+                    <div className="w-10 h-10 rounded-xl bg-white border border-red-100 flex items-center justify-center text-[#CC0000] shadow-sm shrink-0">
+                      <ShoppingBag className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-gray-400">Lazada Flagship Store</h4>
-                      <p className="text-[11px] text-gray-400 italic">Belum tersedia</p>
+                      <h4 className="font-bold text-sm text-gray-900 group-hover:text-[#CC0000] transition-colors">Take.app Official Store</h4>
+                      <p className="text-[11px] text-gray-500">Quick &amp; Direct Ordering</p>
                     </div>
                   </div>
-                  <span className="text-[11px] font-semibold text-gray-400 bg-gray-200/60 px-2 py-0.5 rounded-md">Off</span>
+                  <ChevronRight className="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform" />
+                </a>
+              )}
+
+              {/* Empty fallback */}
+              {!product.shopee_url && !product.tokopedia_url && !product.lazada_url && !product.take_app_url && (
+                <div className="py-6 text-center text-xs sm:text-sm text-gray-500 font-medium">
+                  Online store links are not available for this product yet.
                 </div>
               )}
             </div>

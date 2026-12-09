@@ -93,7 +93,7 @@ export function LoadingScreen() {
           <div className="flex items-center justify-center w-full">
 
             <img
-              src="/logo.webp"
+              src="/brand/logo.webp"
               alt="AWANG Brand"
               style={{
                 WebkitMaskImage:

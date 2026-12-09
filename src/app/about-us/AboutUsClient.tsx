@@ -11,7 +11,7 @@ import { RecipePreviewSection } from '@/components/About/RecipePreviewSection'
 import { QuoteFormSection } from '@/components/Homepage/QuoteFormSection'
 
 // Lokasi file logo halal di folder /public
-const HALAL_LOGO_SRC = '/logohalal.webp'
+const HALAL_LOGO_SRC = '/about/logohalal.webp'
 
 // Komponen Counter Perbaikan (Menggunakan requestAnimationFrame & inline-block)
 function Counter({ target, suffix = "", duration = 2 }: { target: number; suffix?: string; duration?: number }) {
@@ -86,7 +86,7 @@ export function AboutUsClient() {
           aria-hidden="true"
           className="absolute inset-0 bg-contain bg-center bg-no-repeat pointer-events-none
             lg:opacity-100 max-lg:opacity-[0.55]"
-          style={{ backgroundImage: "url('/bgabout.webp')" }}
+          style={{ backgroundImage: "url('/about/bgabout.webp')" }}
         />
 
         {/* Konten tengah */}
@@ -123,7 +123,7 @@ export function AboutUsClient() {
           Gaya Heinz "Invested in Quality": teks di kiri, logo halal
           di kanan. Tanpa card dan tanpa bingkai.
       ========================================== */}
-      <section className="w-full bg-[#FAF6ED] py-20 sm:py-28 lg:py-32 px-6 md:px-12 overflow-hidden border-t border-stone-200">
+      <section id="halal-promises" className="scroll-mt-20 w-full bg-[#FAF6ED] py-20 sm:py-28 lg:py-32 px-6 md:px-12 overflow-hidden border-t border-stone-200">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-10 items-center">
 
           {/* Sisi kiri: teks */}
@@ -166,7 +166,7 @@ export function AboutUsClient() {
               Connecting Heritage Across Borders
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-              Dari dapur warisan Malaysia, citarasa otentik AWANG kini melintasi samudera menjangkau konsumen dan mitra di Malaysia, Singapura, hingga London.
+              From our Malaysian heritage kitchen, AWANG&apos;s authentic flavors now cross oceans to reach customers and partners across Malaysia, Singapore, Brunei, Australia, and London.
             </p>
           </div>
 
@@ -198,6 +198,30 @@ export function AboutUsClient() {
                     lat: 1.3521,
                     lng: 103.8198,
                     label: "Singapore",
+                    labelPosition: "bottom"
+                  },
+                },
+                {
+                  start: {
+                    lat: 3.139,
+                    lng: 101.6869,
+                  },
+                  end: {
+                    lat: 4.9031,
+                    lng: 114.9398,
+                    label: "Brunei",
+                    labelPosition: "top"
+                  },
+                },
+                {
+                  start: {
+                    lat: 3.139,
+                    lng: 101.6869,
+                  },
+                  end: {
+                    lat: -25.2744,
+                    lng: 133.7751,
+                    label: "Australia",
                     labelPosition: "bottom"
                   },
                 },

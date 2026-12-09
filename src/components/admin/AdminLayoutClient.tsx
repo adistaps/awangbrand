@@ -87,7 +87,7 @@ export function AdminLayoutClient({
             </button>
             <div className="flex items-center shrink-0">
               <Image
-                src="/logo.webp"
+                src="/brand/logo.webp"
                 alt="AWANG Logo"
                 width={100}
                 height={28}

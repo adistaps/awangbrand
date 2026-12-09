@@ -204,7 +204,7 @@ export function CookieConsent() {
             <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo.webp"
+                src="/brand/logo.webp"
                 alt="AWANG Brand"
                 className="h-9 w-auto object-contain"
               />

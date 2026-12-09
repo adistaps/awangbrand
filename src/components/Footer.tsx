@@ -76,6 +76,9 @@ export function Footer() {
                 <li>
                   <Link href="/kitchen-partners" className={linkClass}>Kitchen Partners</Link>
                 </li>
+                <li>
+                  <Link href="/#customer-reviews" className={linkClass}>Customer Reviews</Link>
+                </li>
               </ul>
             </div>
 
@@ -84,7 +87,16 @@ export function Footer() {
               <h3 className={headingClass}>Our Company</h3>
               <ul className="space-y-4 sm:space-y-5">
                 <li>
-                  <Link href="/who-we-are" className={linkClass}>Who We Are</Link>
+                  <Link href="/about-us" className={linkClass}>Who We Are</Link>
+                </li>
+                <li>
+                  <Link href="/about-us#halal-promises" className={linkClass}>Our Halal Promises</Link>
+                </li>
+                <li>
+                  <Link href="/about-us#our-story" className={linkClass}>Story of Growth</Link>
+                </li>
+                <li>
+                  <Link href="/grown-not-made" className={linkClass}>Grown Not Made</Link>
                 </li>
               </ul>
             </div>
@@ -94,8 +106,8 @@ export function Footer() {
               <h3 className={headingClass}>Get In Touch</h3>
               <ul className="space-y-4 sm:space-y-5">
                 <li>
-                  <Link href="/contact" className={linkClass}>
-                    Contact Us
+                  <Link href="/kitchen-partners#bulk-quote" className={linkClass}>
+                    Join Our VIP
                     <ArrowIcon />
                   </Link>
                 </li>
@@ -137,7 +149,7 @@ export function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-bold text-[#590014]">
-            <Link href="/privacy" className="hover:text-[#CC0000] transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#CC0000] transition-colors">
               Privacy
             </Link>
             <span aria-hidden="true" className="w-1 h-1 rounded-full bg-stone-400" />

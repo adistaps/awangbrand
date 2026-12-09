@@ -39,7 +39,7 @@ export function HomepageReviewsSection({ initialReviews }: HomepageReviewsSectio
   if (!initialReviews || initialReviews.length === 0) return null
 
   return (
-    <section className="w-full bg-[#FAF6ED] py-16 sm:py-24 border-t border-[#590014]/10 font-sans overflow-hidden">
+    <section id="customer-reviews" className="scroll-mt-20 w-full bg-[#FAF6ED] py-16 sm:py-24 border-t border-[#590014]/10 font-sans overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header Section */}

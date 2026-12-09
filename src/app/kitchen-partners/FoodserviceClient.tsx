@@ -9,22 +9,22 @@ const HIGHLIGHTS = [
   {
     title: 'Flexible Bulk Volumes',
     description: 'Order from 10kg to 70kg+ per variant, packed to suit your kitchen workflow.',
-    image: '/bulk1.webp',
+    image: '/kitchen-partners/bulk1.webp',
   },
   {
     title: 'Consistent Every Batch',
     description: 'Standardized recipes ensure identical flavor across every dish and outlet.',
-    image: '/bulk2.webp',
+    image: '/kitchen-partners/bulk2.webp',
   },
   {
     title: 'Faster Kitchen Prep',
     description: 'Ready-to-cook pastes cut hours of spice grinding and slow sautéing.',
-    image: '/bulk3.webp',
+    image: '/kitchen-partners/bulk3.webp',
   },
   {
     title: 'HALAL & Food-Safe',
     description: 'Certified HALAL by JAKIM with 100% natural spices and no preservatives.',
-    image: '/bulk4.webp',
+    image: '/kitchen-partners/bulk4.webp',
   },
 ]
 
@@ -32,17 +32,17 @@ const INDUSTRIES = [
   {
     title: 'RESTAURANTS & CAFES',
     description: 'Consistent signature Malay flavors for daily dine-in and delivery menus without hours of spice prep.',
-    image: '/bulk6.webp',
+    image: '/kitchen-partners/bulk6.webp',
   },
   {
     title: 'HOTELS & CATERING',
     description: 'Reliable high-volume paste supply built for banquets, buffets, weddings, and large-scale events.',
-    image: '/bulk7.webp',
+    image: '/kitchen-partners/bulk7.webp',
   },
   {
     title: 'CENTRAL KITCHENS',
     description: 'Standardized taste and effortless kitchen workflow across every franchise and outlet branch.',
-    image: '/bulk8.webp',
+    image: '/kitchen-partners/bulk8.webp',
   },
 ]
 
@@ -102,8 +102,13 @@ export function FoodserviceClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [activeSlide, setActiveSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [showHeroVideo, setShowHeroVideo] = useState(false)
   const [cap, setCap] = useState(0.7)
   const carouselRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    setShowHeroVideo(true)
+  }, [])
 
   useEffect(() => {
     const measure = async () => {
@@ -182,13 +187,32 @@ export function FoodserviceClient() {
   return (
     <div className="w-full bg-[#FAF6ED] font-sans">
       {/* ==========================================
-          1. HERO SECTION (Cream background + bgfood.webp)
+          1. VIDEO HERO BANNER (/1209.webm 100% opacity, tanpa teks)
       ========================================== */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[680px] lg:h-[min(calc(100vw*941/1671),941px)] bg-[#FAF6ED] text-[#4A0A1A] pt-24 sm:pt-28 pb-16 px-6 sm:px-12 flex items-center justify-center overflow-hidden">
+      <section className="relative w-full aspect-video bg-[#FAF6ED] mt-[72px] sm:mt-[88px] overflow-hidden">
+        {showHeroVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="AWANG Brand Kitchen Partners Video"
+            className="w-full h-full object-cover opacity-100 pointer-events-none"
+          >
+            <source src="/kitchen-partners/1209.webm" type="video/webm" />
+          </video>
+        )}
+      </section>
+
+      {/* ==========================================
+          2. CREAM HERO SECTION (Hero lama diletakkan di bawah video)
+      ========================================== */}
+      <section className="relative w-full min-h-[540px] sm:min-h-[640px] lg:h-[min(calc(100vw*941/1671),941px)] bg-[#FAF6ED] text-[#4A0A1A] py-16 sm:py-24 px-6 sm:px-12 flex items-center justify-center overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-contain bg-center bg-no-repeat pointer-events-none lg:opacity-100 max-lg:opacity-[0.55]"
-          style={{ backgroundImage: "url('/bgfood.webp')" }}
+          style={{ backgroundImage: "url('/kitchen-partners/bgfood.webp')" }}
         />
 
         <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center text-center">
@@ -276,7 +300,7 @@ export function FoodserviceClient() {
           <div className="flex justify-center">
             <div className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-none lg:w-[33.3vw] aspect-[382/406]">
               <Image
-                src="/bulk5.webp"
+                src="/kitchen-partners/bulk5.webp"
                 alt="AWANG Brand Bulk Paste Supply"
                 fill
                 sizes="(max-width: 640px) 320px, (max-width: 1024px) 400px, 34vw"
