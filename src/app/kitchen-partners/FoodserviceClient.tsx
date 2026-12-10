@@ -206,29 +206,6 @@ export function FoodserviceClient() {
       </section>
 
       {/* ==========================================
-          2. CREAM HERO SECTION (Hero lama diletakkan di bawah video)
-      ========================================== */}
-      <section className="relative w-full min-h-[540px] sm:min-h-[640px] lg:h-[min(calc(100vw*941/1671),941px)] bg-[#FAF6ED] text-[#4A0A1A] py-16 sm:py-24 px-6 sm:px-12 flex items-center justify-center overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-contain bg-center bg-no-repeat pointer-events-none lg:opacity-100 max-lg:opacity-[0.55]"
-          style={{ backgroundImage: "url('/kitchen-partners/bgfood.webp')" }}
-        />
-
-        <div className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center text-center">
-          <h1 className="text-5xl sm:text-7xl lg:text-[5.25rem] xl:text-[6rem] font-black uppercase tracking-tight leading-[0.94] mb-6 sm:mb-7 text-[#CC0000] font-heinz">
-            KITCHEN
-            <br />
-            PARTNERS
-          </h1>
-
-          <p className="text-sm sm:text-base lg:text-[17px] font-medium leading-relaxed text-[#4A0A1A] max-w-lg">
-            Whether you run a restaurant, hotel, catering service, or central kitchen, AWANG Brand supplies 100% natural, JAKIM HALAL certified pastes in bulk quantities—from 10kg to 70kg+ per order.
-          </p>
-        </div>
-      </section>
-
-      {/* ==========================================
           2. RED 4-COLUMN SECTION: BUILT FOR KITCHENS
              Desktop: 4 columns | Mobile: Horizontal scroll + dots + auto-slide
       ========================================== */}

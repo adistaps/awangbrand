@@ -95,9 +95,6 @@ export function Footer() {
                 <li>
                   <Link href="/about-us#our-story" className={linkClass}>Story of Growth</Link>
                 </li>
-                <li>
-                  <Link href="/grown-not-made" className={linkClass}>Grown Not Made</Link>
-                </li>
               </ul>
             </div>
 
@@ -105,6 +102,12 @@ export function Footer() {
             <div>
               <h3 className={headingClass}>Get In Touch</h3>
               <ul className="space-y-4 sm:space-y-5">
+                <li>
+                  <Link href="/contact" className={linkClass}>
+                    Contact Us
+                    <ArrowIcon />
+                  </Link>
+                </li>
                 <li>
                   <Link href="/kitchen-partners#bulk-quote" className={linkClass}>
                     Join Our VIP

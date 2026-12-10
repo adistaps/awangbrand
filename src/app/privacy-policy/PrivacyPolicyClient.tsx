@@ -260,7 +260,7 @@ export function PrivacyPolicyClient() {
                   here
                 </button>{' '}
                 or scroll down. To contact our team about your personal information, please click{' '}
-                <Link href="/kitchen-partners#bulk-quote" className={linkRed}>
+                <Link href="/contact" className={linkRed}>
                   here
                 </Link>
                 .

@@ -62,7 +62,7 @@ export function Navbar() {
   const nav = [
     ['Products', '/products'],
     ['Who We Are', '/about-us'],
-    ['Grown Not Made', '/grown-not-made'],
+    ['Contact Us', '/contact'],
     ['Recipes', '/recipes'],
     ['Kitchen Partners', '/kitchen-partners'],
   ]

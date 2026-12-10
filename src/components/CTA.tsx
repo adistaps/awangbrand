@@ -16,7 +16,7 @@ export function CTA() {
           </h2>
         </div>
         <Link
-          href="/kitchen-partners#bulk-quote"
+          href="/contact"
           className="inline-flex items-center gap-3 bg-white hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-sm transition-all duration-300 transform hover:scale-105 shrink-0 shadow-lg"
           style={{ color: '#F5A200' }}
         >
