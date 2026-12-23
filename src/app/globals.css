@@ -73,12 +73,53 @@ a {
   text-decoration: none;
 }
 
+/* Sembunyikan scrollbar namun tetap bisa di-scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Hapus semua scrollbar visual di tampilan ponsel/tablet (< 1024px) namun tetap bisa di-scroll */
+@media (max-width: 1023px) {
+  html,
+  body,
+  * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+}
+
 /* VideoSection — Zoom loop background animation */
 @keyframes zoomLoop {
-  0%   { transform: scale(1); }
-  50%  { transform: scale(1.12); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
+
 .animate-zoom-loop {
   animation: zoomLoop 8s ease-in-out infinite;
 }
@@ -2140,4 +2181,4 @@ button {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
-}
+}

@@ -154,7 +154,7 @@ export function FeaturedItemCard({ item, index = 0, themeKey }: FeaturedItemCard
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="relative w-full"
+      className="relative w-[78%] sm:w-[46%] lg:w-full shrink-0 snap-start"
     >
       <Link
         href={href}

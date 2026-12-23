@@ -46,9 +46,8 @@ export function QuoteFormSection() {
 
   return (
     <section className="relative w-full bg-[#CC0000] font-sans overflow-hidden flex flex-col lg:block lg:aspect-video lg:min-h-[640px]">
-      {/* SLIDER FOTO: berganti langsung (tanpa animasi).
-          Tidak bisa disentuh / di-drag / dipilih */}
-      <div className="relative order-2 w-full aspect-video lg:order-none lg:absolute lg:inset-0 lg:aspect-auto lg:h-full z-0 overflow-hidden pointer-events-none select-none">
+      {/* SLIDER FOTO: disembunyikan di tampilan ponsel, tampil di desktop */}
+      <div className="hidden lg:block lg:absolute lg:inset-0 lg:h-full z-0 overflow-hidden pointer-events-none select-none">
         {SLIDES.map((src, i) => (
           <Image
             key={src}
@@ -64,8 +63,8 @@ export function QuoteFormSection() {
         ))}
       </div>
 
-      {/* FORM PENAWARAN: kanan (desktop) / atas (mobile) */}
-      <div className="relative order-1 z-20 w-full px-4 sm:px-8 pt-10 pb-6 sm:pt-16 lg:order-none lg:absolute lg:inset-0 lg:p-0 lg:flex lg:items-center lg:justify-end lg:pr-12 xl:pr-24">
+      {/* FORM PENAWARAN: kanan (desktop) / penuh (mobile) */}
+      <div className="relative order-1 z-20 w-full px-4 sm:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16 lg:order-none lg:absolute lg:inset-0 lg:p-0 lg:flex lg:items-center lg:justify-end lg:pr-12 xl:pr-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

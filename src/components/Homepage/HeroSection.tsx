@@ -108,7 +108,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative w-full h-screen min-h-[500px] max-md:min-h-[500px] flex flex-col bg-[#CC0000] overflow-hidden">
+    <section className="relative w-full h-screen max-md:h-[68vh] max-md:min-h-[440px] max-md:max-h-[560px] flex flex-col bg-[#CC0000] overflow-hidden">
       {/* LAYER SLIDESHOW (foto + slide teks brand) */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence>

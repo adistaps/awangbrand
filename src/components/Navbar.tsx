@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
-import { Search, X, Loader2 } from 'lucide-react'
+import { Search, X, Loader2, Menu, ChevronRight } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 const LIGHT_BG = 'bg-[#FFFFFF]'
@@ -46,6 +46,7 @@ export function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
   const [isTop, setIsTop] = useState(true)
   const [query, setQuery] = useState('')
@@ -98,26 +99,30 @@ export function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false)
+    setMobileNavOpen(false)
     setShowDropdown(false)
     setIsMobileSearchOpen(false)
   }, [pathname])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen || isMobileSearchOpen ? 'hidden' : ''
+    document.body.style.overflow = menuOpen || mobileNavOpen || isMobileSearchOpen ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [menuOpen, isMobileSearchOpen])
+  }, [menuOpen, mobileNavOpen, isMobileSearchOpen])
 
   // Tutup menu overlay dengan tombol Escape
   useEffect(() => {
-    if (!menuOpen) return
+    if (!menuOpen && !mobileNavOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false)
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        setMobileNavOpen(false)
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [menuOpen])
+  }, [menuOpen, mobileNavOpen])
 
   // Fetch daftar resep dari Supabase saat overlay menu dibuka
   useEffect(() => {
@@ -414,15 +419,35 @@ export function Navbar() {
               )}
             </div>
 
-            {/* Mobile/tablet: tombol buka modal search */}
-            <button
-              type="button"
-              onClick={() => setIsMobileSearchOpen(true)}
-              aria-label="Cari produk atau resep"
-              className={`lg:hidden w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all active:scale-90 ${circleBtn}`}
-            >
-              <Search size={22} strokeWidth={2.2} />
-            </button>
+            {/* Mobile/tablet: tombol search + tombol hamburger 3 garis */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false)
+                  setMobileNavOpen(false)
+                  setIsMobileSearchOpen(true)
+                }}
+                aria-label="Cari produk atau resep"
+                className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all active:scale-90 ${circleBtn}`}
+              >
+                <Search size={20} strokeWidth={2.2} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false)
+                  setIsMobileSearchOpen(false)
+                  setMobileNavOpen((v) => !v)
+                }}
+                aria-label={mobileNavOpen ? 'Tutup navigasi' : 'Buka navigasi'}
+                aria-expanded={mobileNavOpen}
+                className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all active:scale-90 ${circleBtn}`}
+              >
+                {mobileNavOpen ? <X size={21} strokeWidth={2.4} /> : <Menu size={21} strokeWidth={2.2} />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -507,7 +532,65 @@ export function Navbar() {
         </div>
       )}
 
-      {/* Full-screen Recipes Overlay ala Heinz (dibuka lewat tombol grid 9-titik) */}
+      {/* DRAWER NAVIGASI MOBILE (dibuka lewat hamburger garis 3 di kanan) */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-[70] lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <nav
+            className="fixed top-0 right-0 bottom-0 w-4/5 max-w-xs bg-[#CC0000] text-white p-6 flex flex-col justify-between shadow-2xl animate-in slide-in-from-right duration-200"
+            aria-label="Mobile navigation"
+          >
+            <div>
+              <div className="flex items-center justify-between pb-5 border-b border-white/20">
+                <span className="font-black text-lg tracking-wider uppercase font-heinz">MENU</span>
+                <button
+                  type="button"
+                  onClick={() => setMobileNavOpen(false)}
+                  aria-label="Tutup navigasi"
+                  className="p-2 text-white/85 hover:text-white rounded-full"
+                >
+                  <X size={22} strokeWidth={2.5} />
+                </button>
+              </div>
+
+              <ul className="mt-6 space-y-2">
+                {nav.map(([name, url]) => {
+                  const isActive = isActivePath(url)
+                  return (
+                    <li key={name}>
+                      <Link
+                        href={url}
+                        onClick={() => setMobileNavOpen(false)}
+                        className={`flex items-center justify-between px-4 py-3.5 rounded-xl transition-all ${
+                          isActive
+                            ? 'bg-white !text-[#CC0000] font-black shadow-md'
+                            : 'hover:bg-white/10 !text-white font-bold'
+                        }`}
+                      >
+                        <span className={`text-base tracking-wide ${isActive ? '!text-[#CC0000]' : '!text-white'}`}>{name}</span>
+                        <ChevronRight
+                          size={18}
+                          strokeWidth={isActive ? 3 : 2.2}
+                          className={isActive ? 'text-[#CC0000]' : 'text-white/60'}
+                        />
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+
+            <div className="pt-6 border-t border-white/20 text-center text-xs text-white/80 font-medium">
+              <p className="font-bold text-white">AWANG Brand Malaysia</p>
+            </div>
+          </nav>
+        </div>
+      )}
+
+      {/* Full-screen Recipes Overlay ala Heinz (dibuka lewat tombol grid 9-titik — khusus Recipes) */}
       <div
         className={`fixed inset-0 z-50 bg-white overflow-y-auto transition-all duration-300 ${
           menuOpen
@@ -517,29 +600,6 @@ export function Navbar() {
         aria-hidden={!menuOpen}
       >
         <div className="max-w-4xl mx-auto px-6 sm:px-8 pt-[96px] sm:pt-[120px] pb-16">
-          {/* Navigasi cepat khusus mobile/tablet */}
-          <nav
-            className="flex lg:hidden flex-wrap items-center gap-2 pb-6 mb-6 border-b border-stone-200"
-            aria-label="Mobile navigation"
-          >
-            {nav.map(([name, url]) => {
-              const isActive = isActivePath(url)
-              return (
-                <Link
-                  key={name}
-                  href={url}
-                  onClick={() => setMenuOpen(false)}
-                  className={`px-4 py-2 rounded-full text-xs font-extrabold transition-colors ${
-                    isActive
-                      ? 'bg-[#CC0000] text-white'
-                      : 'bg-[#FAF6ED] text-[#540B26] hover:bg-[#540B26]/10'
-                  }`}
-                >
-                  {name}
-                </Link>
-              )
-            })}
-          </nav>
 
           {/* Header Bar: Judul + Link See All Recipes */}
           <div className="flex items-baseline justify-between gap-4 mb-8 sm:mb-10">

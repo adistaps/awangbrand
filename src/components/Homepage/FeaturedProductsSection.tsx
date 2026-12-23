@@ -45,8 +45,8 @@ export async function FeaturedProductsSection() {
           </div>
         </div>
 
-        {/* Grid Featured: Produk & Resep Campuran dengan Desain Backdrop Khusus & Warna Terpilih */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 lg:gap-5">
+        {/* Grid Featured: Desktop 4 kolom, Mobile horizontal scroll */}
+        <div className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-3.5 pb-2 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
           {items.map((item, i) => (
             <FeaturedItemCard
               key={`${item.type}-${item.id}`}

@@ -118,8 +118,8 @@ export function RecipesClient({
     <div className="pt-0 pb-20 bg-white font-sans">
 
       {/* TOP BANNER HERO (struktur & tinggi sama persis dengan hero Products) */}
-      <section className="relative w-full bg-[#CC0000] text-white pt-28 sm:pt-36 lg:pt-32 pb-16 sm:pb-24 lg:pb-0 px-6 sm:px-12 md:px-16 lg:pr-0 overflow-hidden flex items-center min-h-[600px] lg:min-h-[700px]">
-        <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center relative z-10">
+      <section className="relative w-full bg-[#CC0000] text-white pt-28 sm:pt-36 lg:pt-32 pb-10 sm:pb-14 lg:pb-0 px-6 sm:px-12 md:px-16 lg:pr-0 overflow-hidden flex items-center lg:min-h-[700px]">
+        <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
 
           {/* Kolom Kiri: Judul, Deskripsi, dan Tombol CTA */}
           <div className="lg:col-span-5 flex flex-col justify-center space-y-4 order-1 lg:pl-12 xl:pl-24">
@@ -139,9 +139,9 @@ export function RecipesClient({
             </div>
           </div>
 
-          {/* Kolom Kanan: Gambar Masakan (tinggi sama dengan hero Products, tanpa shadow) */}
+          {/* Kolom Kanan: Gambar Masakan (rapat di ponsel, tinggi penuh di desktop) */}
           <div className="lg:col-span-7 relative flex justify-center lg:justify-end items-center order-2">
-            <div className="relative w-full max-w-[680px] aspect-[3/4] h-[620px] sm:h-[760px] lg:max-w-none lg:aspect-auto lg:h-[680px] xl:h-[720px] lg:w-full lg:mr-1 xl:mr-3 lg:-translate-y-4">
+            <div className="relative w-full max-w-[380px] sm:max-w-[500px] aspect-[16/10] lg:max-w-none lg:aspect-auto lg:h-[680px] xl:h-[720px] lg:w-full lg:mr-1 xl:mr-3 lg:-translate-y-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/pages/recipe.webp"
@@ -201,8 +201,8 @@ export function RecipesClient({
             {/* BARIS TENGAH: LINGKARAN SUBKATEGORI */}
             {subcategoriesToDisplay.length > 0 && (
               <div className="w-full mb-8">
-                {/* Padding atas/bawah/samping cukup besar agar ring, centang, dan efek scale tidak terpotong overflow */}
-                <div className="flex items-start justify-center gap-6 sm:gap-10 md:gap-14 overflow-x-auto pb-6 pt-8 px-8 scrollbar-none">
+                {/* justify-start di ponsel agar item kiri & kanan tidak terpotong saat overflow-x-auto */}
+                <div className="flex items-start justify-start md:justify-center gap-5 sm:gap-10 md:gap-14 overflow-x-auto scrollbar-hide pb-6 pt-6 sm:pt-8 px-4 sm:px-8">
                   {subcategoriesToDisplay.map((sub) => {
                     const isSelected = selectedSubcategories.includes(sub.id)
                     const img =
@@ -214,11 +214,11 @@ export function RecipesClient({
                         key={sub.id}
                         type="button"
                         onClick={() => toggleSubcategory(sub.id)}
-                        className="group flex flex-col items-center cursor-pointer shrink-0 w-[150px] sm:w-[170px] md:w-[185px] focus:outline-none"
+                        className="group flex flex-col items-center cursor-pointer shrink-0 w-[120px] sm:w-[160px] md:w-[185px] focus:outline-none"
                       >
                         {/* Wrapper luar: tempat ring terpilih & centang (TIDAK overflow-hidden) */}
                         <div
-                          className={`relative w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full transition-all duration-300 ${isSelected
+                          className={`relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full transition-all duration-300 ${isSelected
                             ? 'ring-[3px] ring-[#540B26] ring-offset-4 ring-offset-white scale-105'
                             : 'group-hover:scale-105'
                             }`}

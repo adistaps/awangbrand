@@ -46,11 +46,23 @@ export function AnimatedTaglineSection() {
   const H = y - GAP + PAD
 
   return (
-    <section className="relative w-full bg-[#4F0A22] min-h-[calc(100vh-108px)] px-2 sm:px-4 flex items-center justify-center overflow-hidden">
+    <section className="relative w-full bg-[#4F0A22] py-14 md:py-0 md:min-h-[calc(100vh-108px)] px-3 sm:px-4 flex items-center justify-center overflow-hidden">
+      {/* Mobile: 4 baris besar proporsional seperti referensi Heinz */}
+      <div
+        className="md:hidden w-full text-center font-heinz font-black uppercase tracking-[0.04em] leading-[0.9] text-[18vw] select-none"
+        aria-label="Dip it, live it, love it, go all in."
+      >
+        <p className="text-[#D7001A]">DIP IT</p>
+        <p className="text-[#D7001A]">LIVE IT</p>
+        <p className="text-white">LOVE IT</p>
+        <p className="text-[#D7001A]">GO ALL IN</p>
+      </div>
+
+      {/* Desktop: SVG responsif (tidak diubah) */}
       <svg
         id="tagline-svg"
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full max-w-[1600px] h-auto font-heinz font-black uppercase"
+        className="hidden md:block w-full max-w-[1600px] h-auto font-heinz font-black uppercase"
         role="img"
         aria-label="Dip it, live it, love it, go all in."
       >

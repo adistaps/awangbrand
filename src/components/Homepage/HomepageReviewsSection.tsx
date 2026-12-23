@@ -78,7 +78,7 @@ export function HomepageReviewsSection({ initialReviews }: HomepageReviewsSectio
         <div
           ref={scrollerRef}
           onScroll={updateArrows}
-          className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {initialReviews.map((review) => (
             <div

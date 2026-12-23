@@ -310,7 +310,7 @@ export function FoodserviceClient() {
       {/* ==========================================
           4. BOLD STATEMENT BANNER (Same scale as AnimatedTaglineSection)
       ========================================== */}
-      <section className="relative w-full bg-[#CC0000] min-h-[calc(100vh-108px)] px-2 sm:px-4 flex items-center justify-center overflow-hidden">
+      <section className="relative w-full bg-[#CC0000] py-12 md:py-0 md:min-h-[calc(100vh-108px)] px-2 sm:px-4 flex items-center justify-center overflow-hidden">
         <svg
           id="foodservice-statement-svg"
           viewBox={`0 0 ${STATEMENT_W} ${STATEMENT_H}`}
